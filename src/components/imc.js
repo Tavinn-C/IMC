@@ -12,9 +12,10 @@ export default function IMC(){
 
         <div className="bg-[#1E293B]">
             <h3>
-                Seus dados
+                Peso
             </h3>
             <input
+            id = "peso"
             type="text"
             placeholder="Ex: 70"
             />
@@ -23,6 +24,7 @@ export default function IMC(){
                 Altura(m)
             </h3>
             <input
+            id="altura"
             type="text"
             placeholder="Ex: 1.75"
             />
@@ -65,4 +67,14 @@ export default function IMC(){
 
         </div>
     )
+}
+
+function valorT (){
+    let p;
+    let a;
+    const resultado = p / (a*a);
+
+    if (!p && !a){
+        console.error("Digite seu peso e altura corretamente");
+    }
 }
