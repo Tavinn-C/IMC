@@ -2,7 +2,7 @@ export default function IMC(){
     return(
         <div className="bg-[#0F172A]">
             <h1 className="text-[#E2E8F0] text-5xl text-center h-20 font-[Arial]">
-                Calculadora IMC 
+                Calculadora
             </h1>
             <p className="text-[#E2E8F0] text-center text-2xl">
                 Descubra seu índice de Massa Corporal e veja em qual categoria 
@@ -10,14 +10,15 @@ export default function IMC(){
                 você se encontra
             </p>
 
-        <div className="bg-[#1E293B]">
+        <div className="bg-[#111827] text-[#E2E8F0] border-2 border-[#1E293B]">
             <h3>
                 Peso
             </h3>
             <input
             id = "peso"
-            type="text"
+            type="number"
             placeholder="Ex: 70"
+            className="border-2 border-[#334155]"
             />
 
             <h3>
@@ -25,16 +26,19 @@ export default function IMC(){
             </h3>
             <input
             id="altura"
-            type="text"
+            type="number"
             placeholder="Ex: 1.75"
+            className="border-2 border-[#334155] "
             />
-        </div>
 
-        <button
-        onClick="valorT()"
-        >
-            Calcular
-        </button>
+            <button
+            onClick={valorT}
+            className="flex text-[#CBD5E1]"
+            >
+                Calcular
+            </button>
+
+        </div>
 
         <div>
             <h2>
@@ -71,9 +75,9 @@ export default function IMC(){
     )
 }
 
-function valorT (){
-    const p = parseFloat(document.getElementById("peso").value);
-    const a = parseFloat(document.getElementById("altura").value);
+function valorT(){
+    const p = parseFloat((document.getElementById("peso") as HTMLInputElement).value);
+    const a = parseFloat((document.getElementById("altura") as HTMLInputElement).value);
 
     if (!p || !a){
         console.error("Digite um peso e altura validos");
