@@ -30,8 +30,10 @@ export default function IMC(){
             />
         </div>
 
-        <button>
-            Calcular IMC
+        <button
+        onClick="valorT()"
+        >
+            Calcular
         </button>
 
         <div>
@@ -70,11 +72,14 @@ export default function IMC(){
 }
 
 function valorT (){
-    let p;
-    let a;
-    const resultado = p / (a*a);
+    const p = parseFloat(document.getElementById("peso").value);
+    const a = parseFloat(document.getElementById("altura").value);
 
-    if (!p && !a){
-        console.error("Digite seu peso e altura corretamente");
+    if (!p || !a){
+        console.error("Digite um peso e altura validos");
+        return;
     }
+
+    const resultado = p / (a*a);
+    console.log(resultado)
 }
